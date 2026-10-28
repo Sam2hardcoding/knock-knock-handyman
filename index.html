@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock Knock Handyman · Wellington, FL</title>
+<meta name="description" content="Samuel, 17, your neighborhood handyman in Wellington, FL. Drywall, doors, fences, painting, floors, faucets, TV mounting, yard work. Free look at the job, pay when it's done.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+  /* Layout: a hand-painted yard-sign feel. One wide header band, then stacked sections at 64ch, pricing as three equal cards. */
+  :root {
+    --bg: #f6f3ea;          /* warm paper */
+    --panel: #ffffff;
+    --fg: #1f2a24;          /* deep green-black */
+    --muted: #5c6b63;
+    --line: #d9d4c4;
+    --accent: #1f6f4f;      /* lawn green */
+    --accent-fg: #ffffff;
+    --sign: #f4c34a;        /* yard-sign yellow */
+    --sign-fg: #1f2a24;
+    --display: "Bricolage Grotesque", "Arial Black", Impact, sans-serif;
+    --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161b18; --panel: #1f2622; --fg: #f1efe6; --muted: #a9b3ac; --line: #343d38;
+      --accent: #4fb98a; --accent-fg: #0f1512; --sign: #e8b93f; --sign-fg: #1a1a12; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161b18; --panel: #1f2622; --fg: #f1efe6; --muted: #a9b3ac; --line: #343d38;
+    --accent: #4fb98a; --accent-fg: #0f1512; --sign: #e8b93f; --sign-fg: #1a1a12; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  /* Top bar */
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 14px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 28px; height: 28px; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; font-size: .95rem; }
+  .top nav a { color: var(--fg); text-decoration: none; }
+  .top nav a:hover, .top nav a:focus-visible { color: var(--accent); }
+
+  /* Hero */
+  .hero .wrap { padding-block: 56px 48px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede { margin-top: 18px; font-size: 1.15rem; max-width: 34em; color: var(--muted); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: var(--body); font-size: 1rem; }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+
+  /* Yard sign */
+  .sign { background: var(--sign); color: var(--sign-fg); border-radius: 18px; padding: 26px 26px 30px; transform: rotate(-2deg); box-shadow: 0 14px 30px rgba(0,0,0,.14); max-width: 100%; }
+  .sign .eyebrow { color: var(--sign-fg); opacity: .7; }
+  .sign h2 { font-size: 1.9rem; font-weight: 800; margin-top: 6px; }
+  .sign ul { margin: 14px 0 0; padding-left: 1.2em; font-weight: 600; }
+  .sign li + li { margin-top: 6px; }
+  .sign .num { margin-top: 18px; font-family: var(--display); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+  /* Sections */
+  section { border-top: 1px solid var(--line); }
+  section .wrap { padding-block: 56px; }
+  .sec-head { max-width: 40em; margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; margin-top: 8px; }
+  .sec-head p { margin-top: 12px; color: var(--muted); }
+
+  /* About / trust */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .about .who { max-width: 36em; }
+  .about .who p + p { margin-top: 14px; }
+  .promises { display: grid; gap: 12px; }
+  .promise { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .promise svg { width: 34px; height: 34px; }
+  .promise b { display: block; font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+  .promise span { color: var(--muted); font-size: .95rem; }
+
+  /* Pricing */
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tier { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; min-width: 0; }
+  .tier.featured { border-color: var(--accent); border-width: 2px; }
+  .tier .label { display: inline-flex; align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--sign); color: var(--sign-fg); }
+  .tier h3 { font-size: 1.5rem; font-weight: 800; margin-top: 14px; }
+  .tier .price { font-family: var(--display); font-size: 2rem; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .tier .price small { font-family: var(--body); font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .tier .desc { margin-top: 10px; color: var(--muted); }
+  .tier ul { margin: 16px 0 0; padding-left: 1.1em; flex: 1; }
+  .tier li + li { margin-top: 6px; }
+  .tier .btn { margin-top: 22px; justify-content: center; }
+  .fine { margin-top: 20px; color: var(--muted); font-size: .95rem; max-width: 50em; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { position: relative; padding-top: 44px; min-width: 0; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-family: var(--display); font-weight: 800; display: grid; place-items: center; }
+  .step b { display: block; font-family: var(--display); font-size: 1.1rem; font-weight: 700; }
+  .step p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .line:last-of-type { border-bottom: 0; }
+  .line .k { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); width: 100%; }
+  .line .v { font-family: var(--display); font-weight: 700; font-size: 1.2rem; word-break: break-all; }
+  .copy { font: inherit; font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+  .copy:focus-visible { outline: 3px solid var(--sign); }
+  form { display: grid; gap: 14px; }
+  label { font-weight: 700; font-size: .95rem; display: grid; gap: 6px; }
+  input, select, textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--sign); border-color: var(--accent); }
+  .out { display: none; margin-top: 12px; padding: 14px; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; white-space: pre-wrap; font-size: .95rem; }
+  .out.show { display: block; }
+
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day { font: inherit; font-size: .85rem; font-weight: 700; padding: 8px 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; display: grid; gap: 2px; text-align: center; min-width: 0; }
+  .day small { font-weight: 600; color: var(--muted); }
+  .day[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .day[aria-pressed="true"] small { color: var(--accent-fg); }
+  .day:disabled { opacity: .35; cursor: not-allowed; }
+  .day:focus-visible { outline: 3px solid var(--sign); }
+  .hours { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .hours th { text-align: left; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 4px; }
+  .hours td { padding: 6px 4px; border-top: 1px solid var(--line); }
+  .hours input[type="time"] { padding: 6px 8px; width: auto; }
+  .hours input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+  .reqcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+  .reqcard b { font-family: var(--display); font-size: 1.05rem; }
+  .reqcard .when { color: var(--accent); font-weight: 700; }
+  .reqcard .meta { color: var(--muted); font-size: .9rem; }
+  .reqcard .done { font: inherit; font-size: .85rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; justify-self: start; margin-top: 4px; }
+  footer .wrap { padding-block: 28px; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-block: 40px 36px; }
+    .sign { transform: none; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .tiers { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: no-preference) { .sign { transition: transform .3s; } .sign:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 14h3v13h18V14h3z" fill="var(--accent)"/><circle cx="16" cy="19" r="4" fill="var(--sign)"/></svg>
+      Knock Knock Handyman
+    </div>
+    <nav>
+      <a href="#about">About me</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Wellington &amp; nearby neighborhoods · Palm Beach County</p>
+      <h1 style="margin-top:10px">Your neighborhood <em>fix-it kid</em>, one knock away.</h1>
+      <p class="lede" data-f="lede">I'm 17, I live right around here, and I do the small jobs the big companies won't bother with. Drywall, doors, fences, painting, floors, faucets and toilets, TV mounting, furniture assembly, yard work, and setting up anything with a plug. I bring my own tools. Fair prices, you pay when it's done.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a time</a>
+        <a class="btn btn-ghost" href="#pricing">See prices</a>
+      </div>
+    </div>
+    <aside class="sign" aria-label="Yard sign">
+      <p class="eyebrow">Local · Honest · Shows up</p>
+      <h2>Need a hand?</h2>
+      <ul>
+        <li>Free 10-minute look, no pressure</li>
+        <li>Price agreed before I start</li>
+        <li>Pay only when you're happy</li>
+      </ul>
+      <p class="num" data-f="phone">(561) 612-9937</p>
+      <p style="font-weight:600;margin-top:4px">Call or text anytime</p>
+    </aside>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="who">
+      <p class="eyebrow">Who's knocking on your door</p>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;margin-top:8px">Hi, I'm Samuel.</h2>
+      <p style="margin-top:16px" data-f="about1">I'm 17, I live in Wellington, and I'd rather earn money doing real work than sit around. I started by helping my own family and neighbors with the stuff that piles up: the gutter nobody wants to climb to, the furniture box that's been sitting in the garage, the fence board that's been loose since spring.</p>
+      <p>I'm handy with real repairs, not just yard work: patching drywall, hanging and fixing doors, building and fixing fences and gates, painting, floor repairs, replacing faucets and toilets, mounting TVs, cutting and building things out of wood, and setting up anything you bring home from the store. I have my own tools, so you don't need to own a single one. I'm not a licensed contractor, so I don't do wiring, plumbing inside the walls, roofing, or anything that needs a permit. I will show up on time, work hard, clean up after myself, and charge what we agreed on.</p>
+      <p>If you'd like to meet me before booking anything, that's totally fine. I'm happy to stop by, say hi, and look at the job for free.</p>
+    </div>
+    <div class="promises">
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M10 17l5 5 9-10" stroke="var(--sign-fg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>My parent knows every job</b><span>They know where I am and who I'm working for. Want to talk to them? Just ask me for their number.</span></div>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M11 22V12h12v10zM14 12v-2h6v2" stroke="var(--sign-fg)" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>
+        <div><b>No money up front</b><span>You pay when the job is done and you've looked it over. Cash, Zelle, Venmo, or Cash App.</span></div>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M17 9v9l5 3" stroke="var(--sign-fg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div><b>Price agreed before I start</b><span>I'll tell you the price after looking at the job. If something changes, I stop and ask first.</span></div>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M12 14a5 5 0 0 1 10 0c0 4-5 4-5 8M17 25v1" stroke="var(--sign-fg)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div><b>References from real neighbors</b><span>Ask and I'll give you names and numbers of people I've worked for nearby.</span></div>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M17 10l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="var(--sign-fg)"/></svg>
+        <div><b>I bring every tool I need</b><span>Drill, saws, levels, ladder, pressure washer, the works. You never have to lend me anything or run to the store.</span></div>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="var(--sign)"/><path d="M17 10l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="var(--sign-fg)"/></svg>
+        <div><b>I only take jobs I can do well</b><span>If something is above my skill level, I'll tell you and point you to someone who can do it right.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Pricing</p>
+      <h2>Three sizes of job. No surprises.</h2>
+      <p>Every price gets confirmed in person before I start. These are the ranges so you know roughly what to expect. Materials (mulch, screws, paint, etc.) are extra and I'll show you the receipt.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <span class="label">Quick fix</span>
+        <h3>Small stuff</h3>
+        <p class="price"><span data-f="p1">$20–$40</span> <small>per job</small></p>
+        <p class="desc">Under an hour. One task, one trip.</p>
+        <ul>
+          <li>Carry groceries or heavy boxes in</li>
+          <li>Take trash and recycling bins out or back</li>
+          <li>Change light bulbs and smoke-alarm batteries</li>
+          <li>Hang a picture, shelf, or curtain rod</li>
+          <li>Patch a nail hole or small dent in drywall</li>
+          <li>Fix a running toilet, drippy faucet handle, or slow drain</li>
+          <li>Tighten a loose doorknob, hinge, or cabinet door</li>
+          <li>Set up a printer, router, smart speaker, or anything with a plug</li>
+          <li>Wash a car in your driveway</li>
+          <li>Walk the dog or feed pets while you're out</li>
+          <li>Rake leaves off a small yard</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Book a quick fix</a>
+      </div>
+      <div class="tier featured">
+        <span class="label">Most popular</span>
+        <h3>Half-day project</h3>
+        <p class="price"><span data-f="p2">$60–$120</span> <small>per job</small></p>
+        <p class="desc">Two to four hours of real work.</p>
+        <ul>
+          <li>Mow, edge, and blow a full yard</li>
+          <li>Pull weeds and lay mulch in beds</li>
+          <li>Pressure-wash a driveway, patio, or walkway</li>
+          <li>Assemble furniture, a grill, or a bike</li>
+          <li>Patch and paint a fist-size hole in the wall</li>
+          <li>Replace a few broken fence boards or fix a sagging gate</li>
+          <li>Swap a showerhead, faucet, or toilet seat</li>
+          <li>Paint a door, trim, or an accent wall</li>
+          <li>Mount a TV, mirror, or heavy shelf on the wall</li>
+          <li>Replace a toilet or install a new faucet</li>
+          <li>Fix loose or damaged floorboards, tiles, or laminate planks</li>
+          <li>Seasonal upkeep: AC filters, dryer vent, window screens, weatherstripping</li>
+          <li>Clean out a garage, shed, or closet and haul junk to the curb</li>
+          <li>Clean gutters on a one-story house</li>
+          <li>Help move boxes and furniture in or out</li>
+          <li>Trim hedges and bag the clippings</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book a half-day</a>
+      </div>
+      <div class="tier">
+        <span class="label">Big job</span>
+        <h3>Full-day or multi-day</h3>
+        <p class="price"><span data-f="p3">$150+</span> <small>quoted in person</small></p>
+        <p class="desc">Bigger projects I'll plan with you first.</p>
+        <ul>
+          <li>Paint a fence, shed, or interior room</li>
+          <li>Install or replace an interior door or a gate</li>
+          <li>Rebuild a fence section or build a new gate</li>
+          <li>Build simple wood projects: shelves, planter boxes, a workbench, a small deck repair</li>
+          <li>Lay new flooring in a room or repair a large damaged section</li>
+          <li>Full seasonal checkup inside and out, every season</li>
+          <li>Fix the complicated thing nobody else wants to figure out</li>
+          <li>Clear a whole overgrown yard</li>
+          <li>Storm prep: bring in patio furniture, put up shutters, and take them down after</li>
+          <li>Whole-garage reorganization with shelving</li>
+          <li>Set up for a party or clean up after one</li>
+          <li>Weekly yard care at a monthly rate</li>
+          <li>Something else? Ask. I'll tell you honestly if I can do it.</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Get a quote</a>
+      </div>
+    </div>
+    <p class="fine" data-f="fine">Seniors and anyone who just needs a hand with the heavy stuff: ask about my neighbor rate. If you're not happy with the work, tell me and I'll fix it before you pay.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, start to finish.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>Call, text, or flag me down</b><p>Tell me what you need. A photo helps if it's a repair.</p></div>
+      <div class="step"><b>Free look at the job</b><p>I stop by, check it out, and give you a price. No commitment.</p></div>
+      <div class="step"><b>I do the work</b><p>I show up when we agreed, bring my own basic tools, and clean up after.</p></div>
+      <div class="step"><b>You check it, then pay</b><p>Look it over. Happy? Pay me. Not happy? I fix it first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="sec-head" style="margin-bottom:20px">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's get it done.</h2>
+        <p>Text is fastest. I usually answer within an hour. Or pick a time below and I'll confirm it.</p>
+      </div>
+      <div class="card">
+        <div class="line">
+          <span class="k">Call or text</span>
+          <span class="v" id="phone" data-f="phone">(561) 612-9937</span>
+          <button class="copy" type="button" data-copy="5616129937" data-copyf="phone">Copy</button>
+        </div>
+        <div class="line">
+          <span class="k">Email</span>
+          <span class="v" id="email" data-f="email">knockknockhandyman2@gmail.com</span>
+          <button class="copy" type="button" data-copy="knockknockhandyman2@gmail.com" data-copyf="email">Copy</button>
+        </div>
+        <div class="line">
+          <span class="k">Area</span>
+          <span class="v">Wellington, FL and nearby</span>
+        </div>
+        <div class="line">
+          <span class="k">Hours</span>
+          <span class="v" id="hours-summary" data-f="hoursline" style="font-size:1rem;line-height:1.5">Weekdays 9am to 3pm · Weekends whenever you need me</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <form id="req" name="booking" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="booking"><input type="hidden" name="when" id="f-when"><p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+        <p class="eyebrow" style="margin-bottom:2px">Book a time</p>
+        <div class="days" id="days" aria-label="Pick a day"></div>
+        <label>Time
+          <select id="f-time" name="time"></select>
+        </label>
+        <label>Your name <input id="f-name" name="name" required placeholder="Mrs. Rodriguez"></label>
+        <label>Phone <input id="f-phone" name="phone" type="tel" placeholder="So I can confirm the time"></label>
+        <label>Street or neighborhood <input id="f-street" name="street" placeholder="Just the street is fine"></label>
+        <label>Job size
+          <select id="f-size" name="size">
+            <option>Quick fix ($20–40)</option>
+            <option selected>Half-day project ($60–120)</option>
+            <option>Big job (quote)</option>
+            <option>Not sure, come take a look</option>
+          </select>
+        </label>
+        <label>What do you need done? <textarea id="f-job" name="job" required placeholder="Gutters on the front of the house are clogged, and there's an IKEA dresser in the garage still in the box."></textarea></label>
+        <button class="btn btn-primary" type="submit">Request this time</button>
+        <p class="out" id="out"></p>
+        <p style="color:var(--muted);font-size:.9rem" id="form-note">Your request gets emailed to me and I'll text you to confirm. If it doesn't go through, the page gives you a message to text me instead.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Knock Knock Handyman · Wellington, FL</span>
+    <span>Not a licensed contractor. Small jobs, done right, by a neighbor.</span>
+  </div>
+</footer>
+
+<script>
+  var DAYS = ['sun','mon','tue','wed','thu','fri','sat'], DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var hours = { sun:{on:true,from:'08:00',to:'20:00'}, mon:{on:true,from:'09:00',to:'15:00'}, tue:{on:true,from:'09:00',to:'15:00'}, wed:{on:true,from:'09:00',to:'15:00'}, thu:{on:true,from:'09:00',to:'15:00'}, fri:{on:true,from:'09:00',to:'15:00'}, sat:{on:true,from:'08:00',to:'20:00'} };
+  var daysOff = [], selectedDay = null, pickedDate = null, phoneText = '(561) 612-9937';
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      try { navigator.clipboard.writeText(text).then(done).catch(function () { selectPrev(btn); }); } catch (e) { selectPrev(btn); }
+    });
+  });
+  function selectPrev(btn) { var el = btn.previousElementSibling, r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function fmt12(t) { var p = t.split(':'), h = +p[0], m = p[1]; var ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m === '00' ? '' : ':' + m) + ap; }
+  function toMin(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function fromMin(n) { var h = Math.floor(n / 60), m = n % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+
+  function applySettings(d) {
+    ['phone','email','hoursline','p1','p2','p3','lede','about1','fine'].forEach(function (f) {
+      if (!d[f]) return;
+      document.querySelectorAll('[data-f="' + f + '"]').forEach(function (el) { el.textContent = d[f]; });
+      document.querySelectorAll('[data-copyf="' + f + '"]').forEach(function (b) { b.setAttribute('data-copy', f === 'phone' ? d[f].replace(/\D/g, '') : d[f]); });
+    });
+    if (d.phone) phoneText = d.phone;
+    if (d.hours) DAYS.forEach(function (k) { if (d.hours[k]) hours[k] = d.hours[k]; });
+    if (Array.isArray(d.off)) daysOff = d.off;
+    renderDays();
+  }
+
+  function renderDays() {
+    var box = document.getElementById('days'); box.innerHTML = '';
+    var today = new Date(); today.setHours(0,0,0,0); var first = null;
+    for (var i = 1; i <= 14; i++) {
+      var d = new Date(today); d.setDate(today.getDate() + i);
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var key = DAYS[d.getDay()], open = hours[key].on && daysOff.indexOf(iso) === -1;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.disabled = !open;
+      b.innerHTML = DAY_NAMES[d.getDay()] + '<small>' + (d.getMonth() + 1) + '/' + d.getDate() + '</small>';
+      b.dataset.date = iso; b.dataset.key = key; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { pickDay(this); });
+      box.appendChild(b); if (open && !first) first = b;
+    }
+    if (first) pickDay(first);
+  }
+  function pickDay(btn) {
+    document.querySelectorAll('.day').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true'); selectedDay = btn.dataset.key; pickedDate = btn.dataset.date;
+    var sel = document.getElementById('f-time'); sel.innerHTML = ''; var h = hours[selectedDay];
+    for (var m = toMin(h.from); m + 60 <= toMin(h.to) + 1; m += 60) { var o = document.createElement('option'); o.value = fromMin(m); o.textContent = fmt12(fromMin(m)); sel.appendChild(o); }
+    if (!sel.options.length) { var o2 = document.createElement('option'); o2.value = h.from; o2.textContent = fmt12(h.from); sel.appendChild(o2); }
+  }
+
+  document.getElementById('req').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    var el = form.elements; var r = { name: el['name'].value.trim(), phone: el['phone'].value.trim(), street: el['street'].value.trim(), size: el['size'].value, job: el['job'].value.trim(), date: pickedDate || '', time: el['time'].value || '' };
+    var when = r.date ? new Date(r.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + ' around ' + fmt12(r.time) : 'whenever works';
+    document.getElementById('f-when').value = when;
+    var msg = 'Hi Samuel, this is ' + r.name + (r.street ? ' on ' + r.street : '') + '. Could you come ' + when + '? Job size: ' + r.size + '. ' + r.job + (r.phone ? ' My number is ' + r.phone + '.' : '');
+    var out = document.getElementById('out'); out.classList.add('show');
+    var fallback = function () { out.textContent = 'Copy this and text it to ' + phoneText + ':\n\n' + msg; try { navigator.clipboard.writeText(msg).then(function () { out.textContent += '\n\n(Copied to your clipboard.)'; }).catch(function () {}); } catch (err) {} };
+    out.textContent = 'Sending…';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+      .then(function (res) { if (!res.ok) throw new Error('bad'); out.textContent = 'Got it. You\'re on my schedule for ' + when + '. I\'ll text you to confirm.'; form.reset(); renderDays(); })
+      .catch(fallback);
+  });
+
+  renderDays();
+  fetch('/.netlify/functions/settings').then(function (r) { return r.ok ? r.json() : {}; }).then(applySettings).catch(function () {});
+</script>
+</body>
+</html>

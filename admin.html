@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Knock Knock Handyman</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f6f3ea; color: #1f2a24; margin: 0; padding: 24px 16px; line-height: 1.5; }
+  .box { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #d9d4c4; border-radius: 16px; padding: 24px; }
+  h1 { margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 28px 0 8px; } p.m { color: #5c6b63; margin: 0 0 16px; }
+  label { display: block; font-weight: 700; margin-top: 12px; } input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid #d9d4c4; border-radius: 8px; margin-top: 4px; }
+  textarea { min-height: 90px; } table { width: 100%; border-collapse: collapse; } td, th { padding: 6px 4px; text-align: left; border-top: 1px solid #eee; } td input { width: auto; }
+  button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 0; background: #1f6f4f; color: #fff; cursor: pointer; margin-top: 16px; }
+  .msg { background: #e6f4ec; border-radius: 8px; padding: 10px; margin: 12px 0; } .msg.bad { background: #fbe9e7; } .row { display: flex; gap: 12px; flex-wrap: wrap; } .row label { flex: 1; min-width: 140px; }
+</style></head><body><div class="box">
+<h1>Knock Knock Handyman</h1>
+<div id="login">
+  <p class="m">Only you should be here, Samuel.</p>
+  <label>Password <input type="password" id="pw" autofocus></label>
+  <button id="login-btn">Log in</button>
+  <p class="msg bad" id="login-msg" hidden></p>
+</div>
+<form id="f" hidden>
+  <p class="m">Change anything, hit Save, it's live. <a href="/">See the site</a>.</p>
+  <h2>Hours</h2>
+  <table><tr><th>Day</th><th>Open</th><th>From</th><th>To</th></tr><tbody id="hrs"></tbody></table>
+  <label>Days off (one per line, like 2026-11-27)<textarea name="off"></textarea></label>
+  <label>Hours line shown on the contact card <input name="hoursline" placeholder="Weekdays 9am to 3pm · Weekends whenever you need me"></label>
+  <h2>Contact</h2>
+  <label>Phone <input name="phone" placeholder="(561) 612-9937"></label>
+  <label>Email <input name="email" placeholder="knockknockhandyman2@gmail.com"></label>
+  <h2>Prices</h2>
+  <div class="row"><label>Quick fix <input name="p1" placeholder="$20–$40"></label><label>Half-day <input name="p2" placeholder="$60–$120"></label><label>Big job <input name="p3" placeholder="$150+"></label></div>
+  <h2>Words</h2>
+  <label>Top of page intro <textarea name="lede"></textarea></label>
+  <label>About me, first paragraph <textarea name="about1"></textarea></label>
+  <label>Note under prices <textarea name="fine"></textarea></label>
+  <p class="m" style="margin-top:12px">Empty boxes use the built-in text. Bigger changes (new sections, photos, a new look) still need the code edited.</p>
+  <button type="submit">Save</button>
+  <p class="msg" id="save-msg" hidden></p>
+</form>
+<script>
+  var DAYS = [['sun','Sun'],['mon','Mon'],['tue','Tue'],['wed','Wed'],['thu','Thu'],['fri','Fri'],['sat','Sat']];
+  var DEF = { sun:['08:00','20:00'], mon:['09:00','15:00'], tue:['09:00','15:00'], wed:['09:00','15:00'], thu:['09:00','15:00'], fri:['09:00','15:00'], sat:['08:00','20:00'] };
+  var pw = '';
+  var tb = document.getElementById('hrs');
+  DAYS.forEach(function (d) { tb.insertAdjacentHTML('beforeend', '<tr><td>' + d[1] + '</td><td><input type="checkbox" name="on_' + d[0] + '" checked></td><td><input type="time" name="from_' + d[0] + '" value="' + DEF[d[0]][0] + '"></td><td><input type="time" name="to_' + d[0] + '" value="' + DEF[d[0]][1] + '"></td></tr>'); });
+  var f = document.getElementById('f');
+  function fill(s) {
+    ['hoursline','phone','email','p1','p2','p3','lede','about1','fine'].forEach(function (k) { if (s[k]) f[k].value = s[k]; });
+    if (s.hours) DAYS.forEach(function (d) { var h = s.hours[d[0]]; if (!h) return; f['on_' + d[0]].checked = !!h.on; f['from_' + d[0]].value = h.from; f['to_' + d[0]].value = h.to; });
+    if (Array.isArray(s.off)) f.off.value = s.off.join('\n');
+  }
+  document.getElementById('login-btn').addEventListener('click', function () {
+    pw = document.getElementById('pw').value;
+    fetch('/.netlify/functions/settings', { method: 'POST', headers: { 'Authorization': 'Bearer ' + pw, 'Content-Type': 'application/json' }, body: JSON.stringify({ check: true }) })
+      .then(function (r) { if (r.status === 401) throw new Error('Wrong password.'); if (!r.ok) throw new Error('Something went wrong (' + r.status + ').'); return r.json(); })
+      .then(function (s) { fill(s || {}); document.getElementById('login').hidden = true; f.hidden = false; })
+      .catch(function (e) { var m = document.getElementById('login-msg'); m.hidden = false; m.textContent = e.message; });
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = {}; ['hoursline','phone','email','p1','p2','p3','lede','about1','fine'].forEach(function (k) { s[k] = f[k].value.trim(); });
+    s.hours = {}; DAYS.forEach(function (d) { s.hours[d[0]] = { on: f['on_' + d[0]].checked, from: f['from_' + d[0]].value || DEF[d[0]][0], to: f['to_' + d[0]].value || DEF[d[0]][1] }; });
+    s.off = f.off.value.split(/[\s,]+/).filter(function (x) { return /^\d{4}-\d\d-\d\d$/.test(x); });
+    var m = document.getElementById('save-msg'); m.hidden = false; m.className = 'msg'; m.textContent = 'Saving…';
+    fetch('/.netlify/functions/settings', { method: 'POST', headers: { 'Authorization': 'Bearer ' + pw, 'Content-Type': 'application/json' }, body: JSON.stringify(s) })
+      .then(function (r) { if (!r.ok) throw new Error('Could not save (' + r.status + ').'); m.textContent = 'Saved. The site is updated.'; })
+      .catch(function (e) { m.className = 'msg bad'; m.textContent = e.message; });
+  });
+</script>
+</div></body></html>
